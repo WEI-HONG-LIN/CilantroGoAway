@@ -42,3 +42,5 @@
 | `level_clear.wav` | 自製（程式合成） | 自製 |
 | `star.wav` | 自製（程式合成） | 自製 |
 | `stamp.wav` | Kenney Impact Sounds: impactWood_heavy_002.ogg；自製（程式合成） | CC0 1.0＋自製 |
+| `hotpot_boil.wav` | 自製（程式合成，`audio/source/sfx_build_ch3.py`，Python 標準函式庫；2026-12-26 第三章） | 自製 |
+| `time_warning.wav` | 自製（程式合成，`audio/source/sfx_build_ch3.py`；2026-12-26 第三章） | 自製 |
