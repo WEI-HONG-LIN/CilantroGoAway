@@ -31,6 +31,8 @@
 | `level_clear` | 最後一株香菜挑完（`level_completed`） | SFX | 2.13 秒 | -17.0 LUFS | 木琴上行小號角＋閃亮鐘聲 |
 | `star` | 結算星星落下（每顆一次） | SFX（建議 UI） | 0.49 秒 | -20.0 LUFS | 星星「叮」 |
 | `stamp` | 結算蓋章 | SFX（建議 UI） | 0.25 秒 | -18.0 LUFS | 木章「咚」 |
+| `hotpot_boil` | 會翻滾的湯（`boil_strength` > 0）出現時自動循環；音量隨 `get_boil_pulse()` 在 0.35–1.0 起伏；暫停時停、恢復接著播、離開關卡停止（`AudioDirector` 專用 player） | SFX | 4.0 秒（無縫循環） | 最響 50 ms 約 -24 dBFS（比挑除「叮」小約 9 dB） | 低沉咕嚕底聲＋細碎沸騰＋隨機冒泡「啵」 |
+| `time_warning` | 限時剩 30 秒（`ScoringSystem.time_warning`，每局一次） | SFX | 0.75 秒 | 約 -16 dB（比「叮」小一點） | 木琴「叮咚」G5→E5 |
 
 ## 音樂
 
