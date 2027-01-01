@@ -44,3 +44,8 @@
 | `stamp.wav` | Kenney Impact Sounds: impactWood_heavy_002.ogg；自製（程式合成） | CC0 1.0＋自製 |
 | `hotpot_boil.wav` | 自製（程式合成，`audio/source/sfx_build_ch3.py`，Python 標準函式庫；2026-12-26 第三章） | 自製 |
 | `time_warning.wav` | 自製（程式合成，`audio/source/sfx_build_ch3.py`；2026-12-26 第三章） | 自製 |
+| `knife_cut.wav` | 自製（程式合成，`audio/source/sfx_build_knife.py`，Python 標準函式庫；2027-01-01 3-2 刀） | 自製 |
+| `knife_miss.wav` | 自製（程式合成，`audio/source/sfx_build_knife.py`；2027-01-01） | 自製 |
+| `cut_refused.wav` | 自製（程式合成，`audio/source/sfx_build_knife.py`；2027-01-01） | 自製 |
+| `knife_blocked.wav` | 自製（程式合成，`audio/source/sfx_build_knife.py`；2027-01-01） | 自製 |
+| `cut_reveal.wav` | 自製（程式合成，`audio/source/sfx_build_knife.py`；2027-01-01） | 自製 |
