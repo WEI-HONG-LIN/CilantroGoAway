@@ -479,3 +479,16 @@
 - 關卡設計：請確認以下三點。(1) 2-3 C 組 #2 漂浮香菜從 (-0.42, -0.05) 移到 (-0.36, -0.02)，原位置停穩後會被貢丸推到碗壁。(2) 3-2 A 組藏在潤餅豆腐條底的淺色小香菜，打開潤餅後只露出約 12 像素，邊緣光倍數已調到 3.8。(3) 第一到三章個別香菜邊緣光倍數（TUNING 表）的調整。
 - 結果：14 關 197 株香菜的灰階對比都 ≥0.25，最低 0.264（2-3）；3-2 打開潤餅後的 20 株也都過。gdUnit 76/76 通過。
 - QA：驗收「看久不刺眼」和「香菜仍然找得到」兩點。
+
+### UI：刀（3-2 自由切開，2027-01-01）
+- 全部是自製向量圖（SVG 手寫，Godot 內建 SVG 轉 PNG），沒有用外部素材；風格照現有餐具圖示與游標：深棕 `#3a2418` 粗外框、奶油色 `#fff4e0` 主體、藍色 `#3d6fb0` 細邊、木柄 `#b9794a`。
+- 之後若美術要改成和其他餐具一樣的手繪質感，改 SVG 後重新輸出同檔名即可（程式不用改）。
+
+| 檔案 | 用途 | 原始檔 | 尺寸 | 熱點 |
+|---|---|---|---|---|
+| `art/ui/icons/ui_icon_tool_knife.png` | HUD 餐具盤第 4 格（只有 available_tools 有 knife 的關卡顯示） | `art/ui/source/icons_svg/ui_icon_tool_knife.svg` | 382×582（外圍留白 6 px，和其他餐具圖示同規格） | — |
+| `art/ui/cursors/ui_cursor_knife.png` | 拿刀待命（Idle＋刀） | `art/ui/source/cursors_svg/ui_cursor_knife.svg` | 192×192（48 格 SVG） | (4, 4) 刀尖 |
+| `art/ui/cursors/ui_cursor_knife_cut.png` | 拉線中（Slicing） | `art/ui/source/cursors_svg/ui_cursor_knife_cut.svg` | 192×192 | (4, 4) 刀尖 |
+
+- 拉線軌跡不是圖檔，是 `scripts/ui/knife_stroke.gd` 即時畫的：深棕外框 11 px＋奶油色線身 6 px＋中間藍色虛線（每段 10 px），線尾小圓點跟著滑鼠；線短於 24 px（不算一刀）時半透明 0.45；放開後 0.18 秒淡出。
+- HUD：餐具盤只有在關卡開放刀時才出現第 4 格，盤寬從 480 變成 622，仍然置中；格子下方的數字是 4。模式提示 `HINT_MODE_KNIFE`「按住左鍵在食物上拉一條線切開・刀不能夾香菜」、`HINT_MODE_SLICING`「拉一條線・放開左鍵下刀・右鍵取消」；餐具名稱 `HUD_TOOL_KNIFE`。

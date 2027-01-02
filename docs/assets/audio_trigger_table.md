@@ -33,6 +33,11 @@
 | `stamp` | 結算蓋章 | SFX（建議 UI） | 0.25 秒 | -18.0 LUFS | 木章「咚」 |
 | `hotpot_boil` | 會翻滾的湯（`boil_strength` > 0）出現時自動循環；音量隨 `get_boil_pulse()` 在 0.35–1.0 起伏；暫停時停、恢復接著播、離開關卡停止（`AudioDirector` 專用 player） | SFX | 4.0 秒（無縫循環） | 最響 50 ms 約 -24 dBFS（比挑除「叮」小約 9 dB） | 低沉咕嚕底聲＋細碎沸騰＋隨機冒泡「啵」 |
 | `time_warning` | 限時剩 30 秒（`ScoringSystem.time_warning`，每局一次） | SFX | 0.75 秒 | 約 -16 dB（比「叮」小一點） | 木琴「叮咚」G5→E5 |
+| `knife_cut` | 放開左鍵、刀往下切時（`ToolController.cut_started`，線劃過的每個食物一次；音高隨機 ±3%） | SFX | 0.26 秒 | 約 -21 LUFS（和夾取音同級） | 刀劃過餅皮的短「唰」＋刀碰盤的木質輕「咚」 |
+| `knife_miss` | 刀的線沒劃過可以切的食物（`ToolController.cut_missed`） | SFX | 0.22 秒 | 約 -25 LUFS（最輕） | 揮空的輕風聲 |
+| `cut_refused` | 線劃過的那塊太小、不能再切（`ToolController.cut_refused`） | SFX | 0.16 秒 | 約 -23 LUFS（和 drop_rejected 同級） | 刀壓在軟東西上的悶「嘟」（溫和） |
+| `knife_blocked` | 拿刀去點香菜、誘餌或手上的食物（`ToolController.knife_blocked`；刀不能夾，不算誤夾） | SFX | 0.18 秒 | 約 -23 LUFS | 刀背輕碰的低「叮」（壓低高頻） |
+| `cut_reveal` | 藏在潤餅裡的香菜從切面露出來（`LevelController.cilantro_revealed`） | SFX | 0.45 秒 | 約 -21 LUFS（比挑除「叮」小約 3 dB） | 往上滑的「啵」＋兩聲小木琴 C6→G6 |
 
 ## 音樂
 
