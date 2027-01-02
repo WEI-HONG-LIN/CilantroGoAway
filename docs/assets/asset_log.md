@@ -492,3 +492,13 @@
 
 - 拉線軌跡不是圖檔，是 `scripts/ui/knife_stroke.gd` 即時畫的：深棕外框 11 px＋奶油色線身 6 px＋中間藍色虛線（每段 10 px），線尾小圓點跟著滑鼠；線短於 24 px（不算一刀）時半透明 0.45；放開後 0.18 秒淡出。
 - HUD：餐具盤只有在關卡開放刀時才出現第 4 格，盤寬從 480 變成 622，仍然置中；格子下方的數字是 4。模式提示 `HINT_MODE_KNIFE`「按住左鍵在食物上拉一條線切開・刀不能夾香菜」、`HINT_MODE_SLICING`「拉一條線・放開左鍵下刀・右鍵取消」；餐具名稱 `HUD_TOOL_KNIFE`。
+
+## M6 程式暫代的視覺資產（2026-11-15）
+
+| 資產 | 位置 | 負責 | 備註 |
+|---|---|---|---|
+| 香菜邊緣光材質 | `shaders/cilantro_rim.gdshader`（程式在執行時把美術的香菜 StandardMaterial3D 換成這個，沿用同一張貼圖） | 程式（M6 暫代 3D 美術） | 企劃書 3.5；強度 `LevelData.cilantro_rim_strength`、方向由 `CilantroContrast` 依畫面決定 |
+| 香菜輪廓描邊 | `shaders/cilantro_outline.gdshader` | 程式（M6 暫代） | 反轉外殼，2.5 px（1080p），有深度測試不透視 |
+| 沉底香菜湯面綠影 | `scripts/sunken_cue.gd`（程式內建 shader） | 程式 | 企劃書 3.5「沉底的，湯面上要看得到模糊的綠色影子」 |
+| 挑除碎葉粒子 | `CilantroPiece.make_leaf_bits()`（程式產生，5 片淺綠小葉片） | 程式（M6 暫代 3D 美術） | 企劃書 4.4；3D 美術可換成正式粒子 |
+| 提示第 1 段大範圍煙、第 3 段往上捲煙絲 | `scripts/hint_smoke.gd`（沿用 `art/vfx/hint_smoke*.tscn`，放大／沿螺旋移動發射點） | 程式（M6 暫代 3D 美術） | 企劃書 8.1；3D 美術可另做正式特效 |

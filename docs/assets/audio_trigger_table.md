@@ -15,15 +15,18 @@
 | `land_meat` | 肉類落地，音量依撞擊強度 | SFX | 0.11 秒 | -21.0 LUFS | 肉塊落地，軟軟的「噗」 |
 | `land_noodle` | 麵條落地，音量依撞擊強度 | SFX | 0.13 秒 | -21.0 LUFS | 麵條濕軟「啪噠」 |
 | `land_leaf` | 葉菜落地，音量依撞擊強度 | SFX | 0.15 秒 | -25.0 LUFS | 葉菜落地，很輕的「沙」 |
+| `land_<材質>_<落點>_<01–03>` | 食物落地（M6，36 個）。材質取自物理材質 `resources/physics_materials/food_<材質>.tres`（meat／noodle／leaf／default）；落點用碰撞對象（或上層節點）的群組：`land_table`（桌面）、`land_ceramic`（碗、盤、醬碟、暫放盤）；FoodItem／FixedFood（飯）＝ food。落進湯裡不播（由 `splash` 處理）。變體不連續重複，±5% 音高，音量 = 撞擊強度 × 0.7；缺檔退回 `land_<材質>` → `land` | SFX | 約 0.1–0.15 秒 | 最響 50 ms 約 -19 dBFS（葉菜 -23） | 依材質與落點 |
 | `drop_rejected` | 放不下（落點被擋住） | SFX | 0.23 秒 | -23.0 LUFS | 溫和低音「嘟嘟」 |
-| `grab_chopsticks` | 筷子夾住香菜 | SFX | 0.13 秒 | -20.0 LUFS | 木筷清脆「喀」 |
+| `grab_chopsticks` | 筷子夾住香菜（M6 起改由 `ToolController.cilantro_plucked(piece, tool_id)` 觸發，命中鎖定的同一個畫格；±3% 音高，鑷子、湯匙相同） | SFX | 0.13 秒 | -20.0 LUFS | 木筷清脆「喀」 |
 | `grab_tweezers` | 鑷子夾住香菜 | SFX | 0.22 秒 | -22.0 LUFS | 鑷子小「叮」（壓低高頻） |
 | `scoop` | 湯匙撈起 | SFX | 0.35 秒 | -21.0 LUFS | 舀水「咕嚕」 |
-| `discard` | 香菜飛進棄置碟（`cilantro_removed`） | SFX | 0.69 秒 | -18.0 LUFS | 清脆「叮！」挑除成功 |
+| `discard` | 香菜飛進棄置碟、計數更新時（`cilantro_removed`）；4 秒內連續挑除每次升一個半音，最多 4 次，超過 4 秒歸零（M6） | SFX | 0.69 秒 | -18.0 LUFS | 清脆「叮！」挑除成功 |
+| `discard_last` | 最後一株的「叮」（長版，M6）；缺檔退回 `discard` | SFX | 約 1.3 秒 | 同 `discard` | `discard` 疊加升五度、升八度與閃亮尾音 |
 | `misgrab` | 誤夾蔥花或食物本體 | SFX | 0.32 秒 | -23.0 LUFS | 溫和滑掉「咻」 |
 | `slip` | 碎葉從筷子滑掉 | SFX | 0.16 秒 | -24.0 LUFS | 碎葉滑掉「滋溜」 |
 | `splash` | 東西掉進湯裡（`object_splashed`），音量依速度 | SFX | 0.34 秒 | -20.0 LUFS | 「噗通」 |
-| `stir` | 攪動中每 0.5 秒最多一次，音量依強度 | SFX | 0.45 秒 | -25.0 LUFS | 水流「唰」 |
+| `stir_loop` | 攪動湯時無縫循環（2027-01-02 起預設，`AudioDirector._update_stir_loop()` 專用 player）。湯匙速度比例 < 0.03 靜音、0.15 完全出聲；音量 = 0.3 + 速度 × 0.55 + 漩渦 × 0.15；音高隨速度 0.9→1.12；淡入 0.12 秒、淡出 0.18 秒；每次從循環的隨機位置開始；暫停時停住、恢復接著播 | SFX | 2.4 秒循環 | 最響 50 ms 約 -22 dBFS（遊戲再依速度調低） | 湯匙在湯裡划動的「唰——唰——」水流聲＋細小咕嚕聲（每 1.2 秒划一下） |
+| `stir` | 備用：只在 `STIR_USE_LOOP = false` 時使用。攪動中每 0.3–0.6 秒一次，湯匙越快越密、越大聲、音高 0.9→1.12；湯匙速度比例 < 0.08 不出聲 | SFX | 0.45 秒 | -25.0 LUFS | 水流「唰」 |
 | `hint_sniff` | 提示煙霧出現 | SFX | 0.36 秒 | -24.0 LUFS | 嗅嗅兩聲 |
 | `hint_bubble` | 提示的香菜沉在湯底時，和 hint_sniff 一起播 | SFX | 0.47 秒 | -23.0 LUFS | 咕嘟冒泡 |
 | `tip_show` | 教學紙條出現（音量 0.6） | SFX（建議 UI） | 0.22 秒 | -24.0 LUFS | 紙條「唰」 |
