@@ -16,14 +16,14 @@
 
 ## 2. 模型清單（`art/models/<dish_id>/`）
 
-| 料理 | 來源 | 物件 | 備註 |
-|---|---|---|---|
-| 海鮮粥 seafood_congee | Tripo | `food_fish_slice` | 米白魚片，原始 3,029 面 |
-| 海鮮粥 seafood_congee | Tripo | `food_ginger_shred` | 很細的薑絲一撮；貼圖太黃，Blender 降飽和 |
-| 海鮮粥 seafood_congee | 重用 | `food_shrimp`（3-1）、`food_oyster_a`／`_b`（2-4） | 只在關卡引用，不複製 |
-| 海鮮粥 seafood_congee | Blender | `bowl_seafood_congee` | 約 16 cm，共用回紋貼圖，碰撞 `-colonly` |
-| 花生粉豬血糕 pig_blood_cake | Tripo | `food_pig_blood_cake` | 深色方塊＋竹籤，原始 2,884 面；加 `Anchor_PigBloodCake_Under_01`～`03` |
-| 花生粉豬血糕 pig_blood_cake | Blender | `deco_peanut_powder_cover` | 貼在糕體頂面的薄殼，貼圖用刈包花生粉；撥開遮罩由程式處理（7.8） |
-| 花生粉豬血糕 pig_blood_cake | Blender | `plate_pig_blood_cake` | 由 `plate_gua_bao` 改成長方形 |
+| 料理 | 來源 | 物件 | 尺寸（cm） | 面數 | 凸包點數 | 備註 |
+|---|---|---|---|---:|---:|---|
+| 海鮮粥 seafood_congee | Tripo | `food_fish_slice` | 3.07×5.5×1.34 | 2,975 | 30 | density 1.05 |
+| 海鮮粥 seafood_congee | Tripo | `food_ginger_shred` | 3.3×4.0×1.31 | 2,974 | 19 | 貼圖降飽和 40%，density 0.8 |
+| 海鮮粥 seafood_congee | Blender | `bowl_seafood_congee` | 16×16×7.5 | 3,072 | `-colonly` | 容器，略超過 3,000 |
+| 海鮮粥 seafood_congee | 重用 | `food_shrimp`（3-1）、`food_oyster_a`／`_b`（2-4） | — | — | — | 只在關卡引用 |
+| 花生粉豬血糕 pig_blood_cake | Tripo | `food_pig_blood_cake` | 7.5×2.5×2.0（糕體 4.65×2.44×2.0） | 2,884 | 37 | density 1.1；`Anchor_PigBloodCake_Under_01`～`03` 在糕面下 0.5 mm |
+| 花生粉豬血糕 pig_blood_cake | Blender | `deco_peanut_powder_cover` | 4.69×2.42×0.58 | 1,016 | — | 撥開遮罩由程式處理（7.8） |
+| 花生粉豬血糕 pig_blood_cake | Blender | `plate_pig_blood_cake` | 22×14×2.29 | 2,688 | `-colonly` | 由 `plate_gua_bao` 改 |
 
-規格同前：1 單位 = 10 cm、原點在底部中心、≤ 3,000 面、`-convcolonly` 凸包 ≤ 40 點、`Anchor_*`、會進粥的物件有 `Buoyancy_*`。清理與匯出在使用者電腦上進行，完成後在此補上實際尺寸與面數。
+三個 Tripo 食物都有 `Anchor_*_Top/Side/Bottom_01`、`Buoyancy_01`～`04`、根節點 `density` 與 `dish_id`。Blender 原始檔與產生腳本在本機 `art/source/hard_batch2/`（`hard_batch2.blend`、`build_hard_batch2.py`），Tripo 原始 GLB 在 `art/source/seafood_congee/`、`art/source/pig_blood_cake/`。物理材質：豬血糕、蝦、魚片、蚵仔用 `food_meat`。
